@@ -35,9 +35,11 @@ import {
   Youtube,
 } from "../components/ui/SocialIcons.jsx";
 
-/* Unsplash delivers a resized, auto-formatted copy of the photo at this width. */
-const img = (id, w = 1200) =>
-  `https://images.unsplash.com/${id}?w=${w}&q=80&auto=format&fit=crop`;
+/* Unsplash delivers a resized, auto-formatted copy of the photo at this width.
+   Pass h as well where the frame is portrait, so the crop is done server-side
+   instead of by object-cover throwing away half the pixels. */
+const img = (id, w = 1200, h) =>
+  `https://images.unsplash.com/${id}?w=${w}${h ? `&h=${h}` : ""}&q=80&auto=format&fit=crop`;
 
 export const site = {
   name: "Tanha Health Care",
@@ -68,7 +70,7 @@ export const heroSlides = [
     titleLines: ["Get the Care you", "Need & Faster."],
     body: "Discover the heart behind our care. At our core we are a compassionate community of specialists, dedicated to guiding every patient toward better health.",
     image: {
-      src: img("photo-1631815589968-fdb09a223b1e", 1400),
+      src: img("photo-1631815589968-fdb09a223b1e", 1200, 1400),
       alt: "A nurse checking a patient's blood pressure in a bright clinic",
     },
   },
@@ -77,7 +79,7 @@ export const heroSlides = [
     titleLines: ["Expert Hands,", "Around the Clock."],
     body: "Our emergency and critical care teams never close. Whatever the hour, a consultant-led team is ready to assess, stabilise and treat you without delay.",
     image: {
-      src: img("photo-1666214280557-f1b5022eb634", 1400),
+      src: img("photo-1666214280557-f1b5022eb634", 1200, 1400),
       alt: "Two specialists reviewing diagnostic scans on screen",
     },
   },
@@ -86,7 +88,7 @@ export const heroSlides = [
     titleLines: ["Advanced Diagnostics,", "Clear Answers."],
     body: "From digital imaging to a fully accredited pathology lab, we return accurate results quickly — so treatment can begin while it still makes the most difference.",
     image: {
-      src: img("photo-1550831107-1553da8c8464", 1400),
+      src: img("photo-1550831107-1553da8c8464", 1200, 1400),
       alt: "A surgical team at work in an operating theatre",
     },
   },

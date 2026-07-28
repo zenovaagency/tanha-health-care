@@ -71,6 +71,15 @@
   .kicker {
     @apply font-display text-[11px] font-semibold tracking-[0.22em] uppercase;
   }
+
+  /* the hero's leaf frame — the photograph, its backing plate and its outline
+     ring all wear this, so the three shapes can never drift apart. The sweep is
+     a percentage so it stays proportional at every breakpoint, and because the
+     two axes resolve against width and height it draws an elliptical quadrant,
+     which reads more organic than a circular one. */
+  .leaf-frame {
+    border-radius: var(--leaf-r, 42%) 1.5rem var(--leaf-r, 42%) 1.5rem;
+  }
 }
 
 /* hide scrollbars on the horizontally scrolling tab + gallery rows */
@@ -117,7 +126,7 @@
     transform: scale(1.02);
   }
   to {
-    transform: scale(1.13);
+    transform: scale(1.09);
   }
 }
 .animate-ken-burns {

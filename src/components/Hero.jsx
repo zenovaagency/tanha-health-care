@@ -65,7 +65,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#103B3D_1px,transparent_1px),linear-gradient(to_bottom,#103B3D_1px,transparent_1px)] bg-[size:74px_74px] opacity-[0.028] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
       </div>
 
-      <div className="shell relative grid w-full grid-cols-1 items-center gap-10 py-10 lg:grid-cols-[46fr_54fr] lg:gap-8 lg:py-8">
+      <div className="shell relative grid w-full grid-cols-1 items-center gap-10 py-10 lg:grid-cols-[44fr_56fr] lg:gap-10 lg:py-8">
         {/* ——— copy ——— */}
         <div aria-live="polite" className="order-2 lg:order-1">
           <AnimatePresence mode="wait">
@@ -84,7 +84,7 @@ export default function Hero() {
                 {slide.kicker}
               </motion.p>
 
-              <h1 className="mt-4 text-[clamp(2.2rem,4.9vw,4rem)] leading-[1.06] font-extrabold tracking-[-0.035em] text-ink">
+              <h1 className="mt-4 text-[clamp(2.1rem,3.6vw,3.25rem)] leading-[1.06] font-extrabold tracking-[-0.035em] text-ink">
                 {slide.titleLines.map((line) => (
                   <span
                     key={line}
@@ -99,14 +99,14 @@ export default function Hero() {
 
               <motion.p
                 variants={rise}
-                className="mt-5 max-w-[48ch] text-[14.5px] leading-relaxed text-body"
+                className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-body"
               >
                 {slide.body}
               </motion.p>
             </motion.div>
           </AnimatePresence>
 
-          <ul className="mt-7 grid max-w-lg grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
+          <ul className="mt-7 grid max-w-lg grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
             {heroChecks.map((item) => (
               <CheckItem key={item}>{item}</CheckItem>
             ))}
@@ -167,15 +167,21 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* ——— photograph on its arch ——— */}
+        {/* ——— photograph on its leaf ——— */}
         <div className="relative order-1 flex justify-center lg:order-2 lg:justify-end">
-          <div className="relative w-full max-w-[540px]">
+          <div className="relative w-full max-w-[440px] sm:max-w-[500px] lg:max-w-[620px]">
+            {/* tinted leaf peeking out past the square bottom-left corner */}
             <div
               aria-hidden="true"
-              className="absolute inset-x-[5%] top-[4%] bottom-0 rounded-t-full bg-white/80 shadow-[0_40px_80px_-50px_rgb(16_59_61/0.45)]"
+              className="leaf-frame absolute top-12 right-16 -bottom-6 -left-6 bg-brand/15"
             />
 
-            <div className="relative aspect-[5/4.6] overflow-hidden rounded-t-[999px] rounded-b-2xl">
+            {/* hairline echo of the shape */}
+            <div aria-hidden="true" className="leaf-frame absolute -inset-3 border border-brand/20" />
+
+            {/* the frame's height follows the viewport so it can be large without
+               pushing the CTA below the fold; --header-h comes from App.jsx */}
+            <div className="leaf-frame relative aspect-[5/5] overflow-hidden shadow-[0_50px_95px_-45px_rgb(16_59_61/0.5)] sm:aspect-[5/5.2] lg:aspect-auto lg:h-[clamp(480px,calc(100svh-var(--header-h,80px)-9rem),680px)]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={index}
@@ -193,9 +199,16 @@ export default function Hero() {
                   />
                 </motion.div>
               </AnimatePresence>
+
+              {/* keeps the white stat card legible over any slide */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(to_top,rgb(16_59_61/0.30),transparent_45%)]"
+              />
             </div>
 
-            {/* ——— floating stat cards ——— */}
+            {/* ——— floating stat cards, parked on the leaf's square-cornered
+                 diagonal so they sit against straight edges ——— */}
             {heroBadges.map(({ icon: Icon, value, label }, i) => (
               <motion.div
                 key={label}
@@ -204,8 +217,8 @@ export default function Hero() {
                 transition={{ duration: 0.6, delay: 0.65 + i * 0.15, ease: EASE }}
                 className={`absolute z-10 ${
                   i === 0
-                    ? "top-[16%] -left-1 sm:left-2 lg:-left-4"
-                    : "bottom-[10%] -right-1 sm:right-2 lg:-right-3"
+                    ? "bottom-[13%] -left-1 sm:left-2 lg:-left-7"
+                    : "top-[8%] -right-1 sm:right-2 lg:-right-6"
                 }`}
               >
                 <div className="animate-bob flex items-center gap-2.5 rounded-2xl bg-white/95 px-4 py-3 shadow-card backdrop-blur">
@@ -229,19 +242,25 @@ export default function Hero() {
       </div>
 
       {/* ——— scroll cue ——— */}
-      <a
-        href="#about"
-        aria-label="Scroll to content"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 lg:flex"
-      >
-        <span className="text-[9px] tracking-[0.34em] text-body/70 uppercase">Scroll</span>
-        <span
-          aria-hidden="true"
-          className="flex h-7 w-[18px] justify-center rounded-full border border-brand/35 pt-1.5"
-        >
-          <span className="animate-scroll-dot block h-1 w-1 rounded-full bg-brand" />
-        </span>
-      </a>
+      {/* aligned to the shell's left edge rather than the section's centre, which
+          the taller frame now occupies */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-5 hidden lg:block">
+        <div className="shell">
+          <a
+            href="#about"
+            aria-label="Scroll to content"
+            className="pointer-events-auto inline-flex flex-col items-center gap-2"
+          >
+            <span className="text-[9px] tracking-[0.34em] text-body/70 uppercase">Scroll</span>
+            <span
+              aria-hidden="true"
+              className="flex h-7 w-[18px] justify-center rounded-full border border-brand/35 pt-1.5"
+            >
+              <span className="animate-scroll-dot block h-1 w-1 rounded-full bg-brand" />
+            </span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }
