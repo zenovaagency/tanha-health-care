@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0f8c8b;
+  --color-brand-dark: #0b6e6d;
+  --color-ink: #103b3d;
+  --color-body: #5e7779;
+  --color-mint: #e4f2ed;
+  --color-mint-soft: #f3faf8;
+  --color-night: #0c2e33;
+  --color-line: #d9eae6;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-card: 0 18px 44px -28px rgb(16 59 61 / 0.18);
+  --shadow-lift: 0 28px 60px -30px rgb(16 59 61 / 0.28);
+}
+
+/* Base styles must sit in @layer base — unlayered CSS outranks Tailwind's
+   utilities layer, which would stop `text-white` overriding the heading
+   colour on the dark gallery and footer. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-body antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+  }
+
+  ::selection {
+    background: rgb(15 140 139 / 0.22);
+    color: #103b3d;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* ——— shared classes ——— */
+/* @layer components sits below utilities, so a utility in the className always
+   wins — `.kicker` deliberately sets no colour, leaving that to the call site. */
+@layer components {
+  /* page gutter — every section aligns to this measure */
+  .shell {
+    @apply mx-auto w-full max-w-[1240px] px-5 md:px-8;
+  }
+
+  /* the small uppercase label that sits above every heading */
+  .kicker {
+    @apply font-display text-[11px] font-semibold tracking-[0.22em] uppercase;
+  }
+}
+
+/* hide scrollbars on the horizontally scrolling tab + gallery rows */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ——— hero motion ——— */
+
+/* two teal clouds drifting behind the hero, on different cycles so the
+   background never visibly repeats */
+@keyframes aurora-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -7%, 0) scale(1.16);
+  }
+}
+@keyframes aurora-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+  50% {
+    transform: translate3d(-6%, 6%, 0) scale(1);
+  }
+}
+.animate-aurora-a {
+  animation: aurora-a 19s ease-in-out infinite;
+}
+.animate-aurora-b {
+  animation: aurora-b 24s ease-in-out infinite;
+}
+
+/* slow push-in on the active hero photograph */
+@keyframes ken-burns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.13);
+  }
+}
+.animate-ken-burns {
+  animation: ken-burns 14s ease-out forwards;
+}
+
+/* the floating stat cards over the photograph */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.animate-bob {
+  animation: bob 6s ease-in-out infinite;
+}
+
+/* the scroll cue's travelling dot */
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+}
+.animate-scroll-dot {
+  animation: scroll-dot 1.9s var(--ease-soft) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-ken-burns,
+  .animate-bob,
+  .animate-scroll-dot {
+    animation: none;
+  }
+}
